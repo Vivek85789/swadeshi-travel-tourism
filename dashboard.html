@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swadeshi Travels - Explore</title>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent scrolling */
+        }
+        .travel-bg {
+            /* Placeholder for a beautiful travel image */
+            background-image: url('https://placehold.co/1920x1080/0d9488/ffffff?text=Travel+The+World+With+Us');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            width: 100vw;
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+
+    <!-- Hero Section with Background Image -->
+    <div class="travel-bg flex flex-col items-center justify-center p-4">
+        
+        <!-- Overlay for better text readability -->
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center text-white p-8 bg-black bg-opacity-30 rounded-xl shadow-2xl backdrop-blur-sm">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 tracking-tight">
+                Welcome to <span class="text-teal-400">Swadeshi Travels</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-light mb-10">
+                Your account is ready. Adventure awaits!
+            </p>
+
+            <!-- "Let's Explore" Button -->
+            <a href="#" class="inline-block px-10 py-4 bg-orange-500 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-orange-600 transition duration-300 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-orange-300">
+                Let's Explore
+            </a>
+            
+            <!-- Note: In a real application, the "Let's Explore" button would link to your main app dashboard. -->
+        </div>
+
+    </div>
+
+</body>
+</html>

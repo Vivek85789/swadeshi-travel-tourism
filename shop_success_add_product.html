@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Registration Success - Add Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .file-input {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-2xl p-6 md:p-10 text-center">
+
+        <!-- Success Message -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-extrabold text-green-700">🎉 Shop Registration Successful!</h1>
+            <p class="text-gray-700 mt-3 text-lg">Your shop has been registered successfully and is under review.</p>
+            <p class="text-gray-500 text-sm mt-1">Now you can start adding products to your registered shop.</p>
+        </div>
+
+        <!-- Product Addition Form -->
+        <form id="product-form" class="text-left">
+
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">Add New Product</h2>
+
+            <!-- Product Name -->
+            <div class="mb-5">
+                <label for="product-name" class="block text-sm font-medium text-gray-700 mb-1">Product Name <span class="text-red-500">*</span></label>
+                <input type="text" id="product-name" name="product-name" required placeholder="e.g., Handmade Bamboo Basket"
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 shadow-sm">
+            </div>
+
+            <!-- Product Description -->
+            <div class="mb-5">
+                <label for="product-description" class="block text-sm font-medium text-gray-700 mb-1">Product Description <span class="text-red-500">*</span></label>
+                <textarea id="product-description" name="product-description" rows="3" required placeholder="Write a brief description of your product..."
+                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 shadow-sm"></textarea>
+            </div>
+
+            <!-- Product Rate -->
+            <div class="mb-5">
+                <label for="product-rate" class="block text-sm font-medium text-gray-700 mb-1">Product Rate (₹) <span class="text-red-500">*</span></label>
+                <input type="number" id="product-rate" name="product-rate" required min="1" step="0.01"
+                       placeholder="Enter price in INR"
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 shadow-sm">
+            </div>
+
+            <!-- Product Images -->
+            <div class="mb-6">
+                <h3 class="text-lg font-medium text-gray-800 mb-2">Upload Product Images (4 required)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- 4 image slots -->
+                    <div class="image-slot relative h-32 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-200 transition">
+                        <span class="text-gray-500 text-sm">Image 1 *</span>
+                        <input type="file" id="pimage-1" class="file-input" accept="image/*" required>
+                        <img id="ppreview-1" class="absolute inset-0 w-full h-full object-cover rounded-lg hidden">
+                    </div>
+                    <div class="image-slot relative h-32 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-200 transition">
+                        <span class="text-gray-500 text-sm">Image 2 *</span>
+                        <input type="file" id="pimage-2" class="file-input" accept="image/*" required>
+                        <img id="ppreview-2" class="absolute inset-0 w-full h-full object-cover rounded-lg hidden">
+                    </div>
+                    <div class="image-slot relative h-32 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-200 transition">
+                        <span class="text-gray-500 text-sm">Image 3 *</span>
+                        <input type="file" id="pimage-3" class="file-input" accept="image/*" required>
+                        <img id="ppreview-3" class="absolute inset-0 w-full h-full object-cover rounded-lg hidden">
+                    </div>
+                    <div class="image-slot relative h-32 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-200 transition">
+                        <span class="text-gray-500 text-sm">Image 4 *</span>
+                        <input type="file" id="pimage-4" class="file-input" accept="image/*" required>
+                        <img id="ppreview-4" class="absolute inset-0 w-full h-full object-cover rounded-lg hidden">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Box -->
+            <div id="message-box" class="mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg hidden"></div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    class="mt-6 w-full py-3 px-4 rounded-lg shadow-lg text-lg font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-green-500 transition transform active:scale-95">
+                Add Product to Registered Shop
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Image preview logic
+        document.querySelectorAll('.file-input').forEach(input => {
+            input.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                const id = event.target.id.split('-')[1];
+                const previewImg = document.getElementById(`ppreview-${id}`);
+                const slot = event.target.closest('.image-slot');
+                const span = slot.querySelector('span');
+
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImg.src = e.target.result;
+                        previewImg.classList.remove('hidden');
+                        span.classList.add('hidden');
+                        slot.classList.add('border-green-500');
+                        slot.classList.remove('border-dashed', 'border-gray-300');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        // Form submission simulation
+        document.getElementById('product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const msgBox = document.getElementById('message-box');
+            msgBox.textContent = "✅ Product added successfully to your registered shop!";
+            msgBox.classList.remove('hidden');
+
+            // Simulate redirect or clear form
+            setTimeout(() => {
+                msgBox.textContent = "Redirecting to your shop dashboard...";
+                setTimeout(() => {
+                    window.location.href = './seller_dashboard.html';
+                }, 1200);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

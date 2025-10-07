@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard</title>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #eef2ff; /* Light indigo background */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen flex items-start justify-center">
+
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-12 mt-10 text-center">
+        
+        <div class="mb-8">
+            <svg class="w-16 h-16 mx-auto text-indigo-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <!-- Shop Name Placeholder: In a real application, this would be fetched from the database -->
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 leading-tight">
+                Welcome to <span class="text-indigo-600">The Artisan Crafts Shop!</span>
+            </h1>
+            <p class="text-gray-500 mt-2 text-lg">Your seller portal is ready.</p>
+        </div>
+
+        <div class="border-t border-b py-6 my-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Ready to showcase your products?</h2>
+            
+            <!-- Button to Add New Products -->
+            <!-- This links directly to the product registration page -->
+            <a href="./product_registration.html" 
+               class="inline-block w-full sm:w-auto py-3 px-8 rounded-xl shadow-lg text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 transform hover:scale-[1.02] active:scale-95">
+                Add Your New Products
+            </a>
+            <p class="text-sm text-gray-400 mt-4">Start listing your unique local goods.</p>
+        </div>
+        
+        <div class="mt-8 text-sm text-gray-500">
+            <p>Dashboard features like Order Management and Analytics coming soon.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

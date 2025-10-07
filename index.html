@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swadeshi Travels - Login</title>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for background and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Light gray background */
+        }
+        /* Simple transition for form fields */
+        .form-field-toggle {
+            transition: all 0.4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+        }
+        /* Adjusted max-height to accommodate name and confirm password fields */
+        .form-field-toggle.active {
+            max-height: 200px; /* Adjusted to fit name and confirm password fields */
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div class="w-full max-w-5xl bg-white shadow-2xl rounded-xl overflow-hidden transform transition duration-500 hover:shadow-3xl">
+        
+        <!-- Header Title -->
+        <header class="p-6 bg-blue-700 text-white">
+            <h1 class="text-4xl font-extrabold tracking-tight text-center">Swadeshi Travels</h1>
+        </header>
+
+        <!-- Content Grid -->
+        <div class="lg:grid lg:grid-cols-2">
+
+            <!-- Left Column: Image & Tourism Info -->
+            <div class="p-8 flex flex-col justify-center items-center bg-blue-500 text-white lg:min-h-[500px] rounded-bl-xl lg:rounded-tr-none">
+                <div class="text-center">
+                    <!-- Placeholder for Image/Icon -->
+                    <svg class="w-20 h-20 mx-auto mb-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Travel Icon (Globe/World) -->
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5a2.5 2.5 0 002.5 2.5h1a2.5 2.5 0 012.5 2.5v1a2.5 2.5 0 002.5 2.5h1a2.5 2.5 0 012.5 2.5v1.5M4.5 19.5l1.5-1.5m3.75-5.25L21.493 17.5l-1.5 1.5M5 12l.42-1.684a2 2 0 011.162-1.57l3.823-1.899a2 2 0 011.96 0l3.823 1.899a2 2 0 011.162 1.57L19 12M5 12h14"></path>
+                    </svg>
+                    <h2 class="text-3xl font-bold mb-3">Travel & Tourism</h2>
+                    <p class="text-lg opacity-90">Explore incredible destinations or offer unforgettable trips. Your journey starts here.</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Login Form -->
+            <div class="p-8 lg:p-12">
+                
+                <!-- Role Selector Tabs -->
+                <div class="flex mb-6 border-b border-gray-200">
+                    <button id="user-tab" class="role-tab flex-1 py-3 px-1 text-center font-semibold text-lg text-blue-700 border-b-4 border-blue-700 transition duration-300 focus:outline-none" data-role="user">
+                        User Login
+                    </button>
+                    <button id="seller-tab" class="role-tab flex-1 py-3 px-1 text-center font-semibold text-lg text-gray-500 border-b-4 border-transparent transition duration-300 focus:outline-none hover:text-blue-700 hover:border-blue-300" data-role="seller">
+                        Seller Login
+                    </button>
+                </div>
+
+                <form id="login-form">
+                    
+                    <!-- Primary Identifier Field (Used for both Login and Sign Up) -->
+                    <div id="identifier-field" class="mb-6">
+                        <label for="identifier" class="block text-sm font-medium text-gray-700 mb-1">Email or Mobile Number:</label>
+                        <input type="text" id="identifier" name="identifier" placeholder="Email or 9876543210" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm"
+                               autocomplete="username">
+                    </div>
+                 
+
+                    <!-- SIGN UP MODE: Group of required extra fields (initially hidden) -->
+                    <div id="signup-fields-group" class="form-field-toggle">
+                        
+                        <!-- Full Name Field -->
+                        <div class="mb-6">
+                            <label for="name-signup" class="block text-sm font-medium text-gray-700 mb-1">Full Name:</label>
+                            <input type="text" id="name-signup" name="name-signup" placeholder="John Doe"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm"
+                                   autocomplete="name">
+                        </div>
+                        
+                        <!-- Confirm Password Field -->
+                        <div class="mb-6">
+                            <label for="confirm-password-signup" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password:</label>
+                            <input type="password" id="confirm-password-signup" name="confirm-password-signup" placeholder="••••••••"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm"
+                                   autocomplete="new-password">
+                        </div>
+
+                    </div>
+                    
+                    <!-- Password Field (Required for both, positioned consistently) -->
+                    <div class="mb-8">
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password:</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm"
+                               autocomplete="current-password">
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submit-button"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-base font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition duration-150 transform active:scale-95">
+                        User Log In
+                    </button>
+                </form>
+
+                <!-- Message Box for Alerting User (Replacing native alert()) -->
+                <div id="message-box" class="mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg hidden" role="alert">
+                    <!-- Messages will be injected here -->
+                </div>
+
+                <!-- Toggle Mode Link -->
+                <div class="mt-6 text-center">
+                    <span id="toggle-mode-text" class="text-gray-600">You don't have an account?</span>
+                    <a href="#" id="toggle-mode-link" class="text-blue-700 font-semibold hover:text-blue-800 transition duration-150 underline">Sign up</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Global State ---
+        let currentRole = 'user'; // Tracks user vs seller
+        let isSignUpMode = false; // Tracks login vs sign up
+        
+        // --- Element References ---
+        const roleTabs = document.querySelectorAll('.role-tab');
+        const loginForm = document.getElementById('login-form');
+        const submitButton = document.getElementById('submit-button');
+        
+        // Credential Fields (Primary Identifier and Password)
+        const identifierInput = document.getElementById('identifier'); 
+        const passwordInput = document.getElementById('password');
+        
+        // Sign Up Fields Group
+        const signupFieldsGroup = document.getElementById('signup-fields-group');
+        const nameSignupInput = document.getElementById('name-signup');
+        const confirmPasswordSignupInput = document.getElementById('confirm-password-signup');
+        
+        const toggleModeLink = document.getElementById('toggle-mode-link');
+        const toggleModeText = document.getElementById('toggle-mode-text');
+
+        // Regex for simple email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // Regex for simple mobile validation (e.g., 6-15 digits, simple check)
+        const mobileRegex = /^\d{6,15}$/;
+
+
+        // --- Utility Functions ---
+
+        // Function to show custom message instead of alert()
+        function showMessage(text, type = 'error') {
+            const msgBox = document.getElementById('message-box');
+            msgBox.textContent = text;
+            msgBox.classList.remove('hidden', 'bg-red-100', 'bg-green-100', 'text-red-700', 'text-green-700', 'border-red-400', 'border-green-400');
+
+            if (type === 'success') {
+                msgBox.classList.add('bg-green-100', 'text-green-700', 'border-green-400');
+            } else { // default to error
+                msgBox.classList.add('bg-red-100', 'text-red-700', 'border-red-400');
+            }
+            msgBox.classList.remove('hidden');
+        }
+
+        function hideMessage() {
+            document.getElementById('message-box').classList.add('hidden');
+        }
+        
+        // --- Form Mode Toggle Logic (Login <-> Sign Up) ---
+
+        function updateFormUI() {
+            if (isSignUpMode) {
+                // Set form for Sign Up
+                submitButton.textContent = 'Create Account';
+                toggleModeText.textContent = 'Already have an account?';
+                toggleModeLink.textContent = 'Log in';
+                
+                // Show Sign Up fields group
+                signupFieldsGroup.classList.add('active'); 
+                
+                // Set required attributes for Sign Up
+                nameSignupInput.setAttribute('required', 'required');
+                confirmPasswordSignupInput.setAttribute('required', 'required');
+                
+                // Update password autocomplete hint
+                passwordInput.setAttribute('autocomplete', 'new-password');
+                
+                // Update placeholder for clarity in sign up mode
+                identifierInput.setAttribute('placeholder', 'Enter Email or Mobile for your account');
+
+
+            } else {
+                // Set form for Log In
+                submitButton.textContent = `${currentRole.charAt(0).toUpperCase() + currentRole.slice(1)} Log In`;
+                toggleModeText.textContent = "You don't have an account?";
+                toggleModeLink.textContent = 'Sign up';
+                
+                // Hide Sign Up fields group
+                signupFieldsGroup.classList.remove('active'); 
+                
+                // Remove required attributes from Sign Up fields
+                nameSignupInput.removeAttribute('required');
+                confirmPasswordSignupInput.removeAttribute('required');
+                
+                // Update password autocomplete hint
+                passwordInput.setAttribute('autocomplete', 'current-password');
+
+                // Revert placeholder for clarity in login mode
+                identifierInput.setAttribute('placeholder', 'Email or 9876543210');
+            }
+        }
+        
+        function handleToggleMode(event) {
+            event.preventDefault();
+            isSignUpMode = !isSignUpMode;
+            hideMessage();
+            updateFormUI();
+        }
+
+        // --- Role Selector Logic (User <-> Seller) ---
+        
+        function handleRoleSwitch(event) {
+            const newRole = event.currentTarget.dataset.role;
+            if (newRole === currentRole) return;
+
+            // Update visual state of tabs
+            roleTabs.forEach(tab => {
+                if (tab.dataset.role === newRole) {
+                    tab.classList.remove('text-gray-500', 'border-transparent', 'hover:text-blue-700', 'hover:border-blue-300');
+                    tab.classList.add('text-blue-700', 'border-blue-700');
+                } else {
+                    tab.classList.remove('text-blue-700', 'border-blue-700');
+                    tab.classList.add('text-gray-500', 'border-transparent', 'hover:text-blue-700', 'hover:border-blue-300');
+                }
+            });
+
+            currentRole = newRole;
+            // Update button text using the current role, respecting the form mode
+            updateFormUI();
+
+            hideMessage(); // Clear any previous messages
+        }
+
+        roleTabs.forEach(tab => {
+            tab.addEventListener('click', handleRoleSwitch);
+        });
+
+        // Add handler for Sign up link
+        toggleModeLink.addEventListener('click', handleToggleMode);
+
+        // --- Form Submission Logic ---
+        
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop default form submission
+            hideMessage();
+            
+            const identifier = identifierInput.value.trim();
+            const password = passwordInput.value;
+
+            if (isSignUpMode) {
+                // --- SIGN UP LOGIC ---
+                const name = nameSignupInput.value.trim();
+                const confirmPassword = confirmPasswordSignupInput.value;
+
+                // Sign Up Specific Validation: 
+                if (!identifier || !password || !name || !confirmPassword) {
+                    showMessage("Please fill in ALL required details (Name, Email/Mobile, Password) to create an account.", 'error');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showMessage("Password and Confirm Password do not match.", 'error');
+                    return;
+                }
+
+                // Check if the identifier is a valid email OR a valid mobile number
+                const isEmail = emailRegex.test(identifier);
+                const isMobile = mobileRegex.test(identifier);
+
+                if (!isEmail && !isMobile) {
+                    showMessage("Please enter a valid Email address or a Mobile Number (6-15 digits).", 'error');
+                    return;
+                }
+                
+                const loginType = isEmail ? 'Email' : 'Mobile Number';
+
+                // Simulated Sign Up Action
+                console.log(`Attempting to create ${currentRole} account:`);
+                console.log(`Name: ${name}`);
+                console.log(`Identifier Type: ${loginType}`);
+                console.log(`Identifier Value: ${identifier}`);
+                
+                // Simulate server response
+                setTimeout(() => {
+                    const isSuccess = Math.random() > 0.2; // 80% chance of success for demo
+
+                    if (isSuccess) {
+                        showMessage(`Success! ${currentRole.charAt(0).toUpperCase() + currentRole.slice(1)} account created. Please log in.`, 'success');
+                        // Switch back to login mode after successful sign up
+                        isSignUpMode = false;
+                        updateFormUI();
+                        loginForm.reset(); // Clear form fields
+                    } else {
+                        showMessage("Account creation failed. This identifier may already be in use.", 'error');
+                    }
+                }, 1200);
+
+            } else {
+                // --- LOGIN LOGIC ---
+
+                // Login Validation
+                if (!identifier) {
+                     showMessage("Please enter your Email or Mobile Number to log in.", 'error');
+                     return;
+                }
+                if (!password) {
+                    showMessage("Please enter your Password.", 'error');
+                    return;
+                }
+                
+                // Determine identifier type for simulated API call
+                const isEmail = emailRegex.test(identifier);
+                const loginType = isEmail ? 'Email' : 'Mobile Number';
+
+                // Simulated Login Action
+                console.log(`Attempting to log in as ${currentRole}:`);
+                console.log(`Identifier Type: ${loginType}`);
+                console.log(`Identifier Value: ${identifier}`);
+
+                // Simulate server response
+                setTimeout(() => {
+                    const isSuccess = Math.random() > 0.3; // 70% chance of success for demo
+
+                    if (isSuccess) {
+                        showMessage(`Success! Logged in as ${currentRole}. Redirecting... (Check console for details)`, 'success');
+                        // In a real app: window.location.href = '/dashboard';
+                    } else {
+                        showMessage("Login failed. Please check your credentials.", 'error');
+                    }
+                }, 1000);
+            }
+        });
+
+        // Initialize button text on load
+        document.addEventListener('DOMContentLoaded', () => {
+             updateFormUI(); // Ensure UI starts in login mode
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Uttarakhand - Swadeshi Travels</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+    }
+    .option-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease-in-out;
+    }
+    .sidebar a:hover {
+      color: #10B981; /* Tailwind emerald-500 */
+    }
+  </style>
+</head>
+<body class="min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-teal-700 text-white p-6 flex flex-col">
+    <h2 class="text-2xl font-bold mb-8">Swadeshi</h2>
+    <nav class="flex flex-col space-y-4 sidebar">
+      <a href="food-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Food</a>
+      <a href="culture-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Culture</a>
+      <a href="traditions-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Traditions</a>
+      <a href="festivals-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Festivals</a>
+      <a href="products-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Products</a>
+      <a href="business-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Business</a>
+      <a href="wellness-uttarakhand.html" class="text-lg hover:text-teal-300 transition">Wellness</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-10">
+    <h1 class="text-4xl font-bold mb-4 text-gray-800">Explore Uttarakhand</h1>
+    <p class="text-gray-600 mb-6">Search for districts or tourist places in Uttarakhand.</p>
+
+    <!-- Search Bar -->
+    <div class="mb-10 flex justify-center">
+      <input type="text" id="searchBar" placeholder="Search districts or tourist places..."
+             class="w-2/3 md:w-1/2 p-3 rounded-l-full border border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-400">
+      <button onclick="handleSearch()"
+             class="px-6 py-3 bg-teal-600 text-white rounded-r-full hover:bg-teal-700 transition">
+        Search
+      </button>
+    </div>
+
+    <!-- Options Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8" id="optionsGrid">
+      
+      <!-- Districts Card -->
+      <div class="option-card bg-white shadow-lg rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-2xl" data-type="district">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Dehradun_City_Skyline.jpg" alt="Districts" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-2xl font-bold mb-2">Districts</h3>
+        <p class="text-gray-600 mb-4">Explore all 13 districts of Uttarakhand and learn about their unique culture and geography.</p>
+        <a href="districts-uttarakhand.html" class="px-6 py-2 bg-teal-600 text-white rounded-full hover:bg-teal-700 transition">Explore Districts</a>
+      </div>
+
+      <!-- Tourist Places Card -->
+      <div class="option-card bg-white shadow-lg rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-2xl" data-type="tourist">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Valley_in_Uttarakhand.jpg" alt="Tourist Places" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-2xl font-bold mb-2">Tourist Places</h3>
+        <p class="text-gray-600 mb-4">Discover famous tourist destinations like Mussoorie, Nainital, Rishikesh, and Haridwar.</p>
+        <a href="tourist-places-uttarakhand.html" class="px-6 py-2 bg-teal-600 text-white rounded-full hover:bg-teal-700 transition">Explore Places</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Search Script -->
+  <script>
+    function handleSearch() {
+      const query = document.getElementById('searchBar').value.toLowerCase();
+      const cards = document.querySelectorAll('#optionsGrid .option-card');
+
+      cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const desc = card.querySelector('p').textContent.toLowerCase();
+        if(title.includes(query) || desc.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
